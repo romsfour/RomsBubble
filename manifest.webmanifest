@@ -1,0 +1,16 @@
+{
+  "name": "RomsBubble",
+  "short_name": "RomsBubble",
+  "description": "Vise, tire et fais éclater les bulles.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0a2b",
+  "theme_color": "#1a1045",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

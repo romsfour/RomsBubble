@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="description" content="RomsBubble : vise, tire et fais éclater les bulles." />
+    <meta name="theme-color" content="#1a1045" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="RomsBubble" />
+    <title>RomsBubble</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="icons/icon-192.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="hud">
+        <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5" /><rect x="14" y="5" width="4" height="14" rx="1.5" /></svg>
+        </button>
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Rangée</span>
+          <div id="misses" class="misses" role="img"></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Record</span>
+          <span id="best" class="stat-value">0</span>
+        </div>
+        <button id="sound-btn" class="icon-btn" type="button" aria-label="Couper le son">
+          <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+          <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" /><path class="wave" d="M16.5 9.5l5 5M21.5 9.5l-5 5" /></svg>
+        </button>
+      </header>
+      <main id="stage" class="stage">
+        <canvas id="board" aria-label="Plateau de jeu"></canvas>
+      </main>
+    </div>
+
+    <section id="menu" class="overlay" aria-label="Accueil">
+      <div class="card">
+        <div class="logo-bubbles" aria-hidden="true">
+          <span class="deco red"></span><span class="deco yellow"></span><span class="deco blue"></span>
+        </div>
+        <h1 class="logo">Roms<span>Bubble</span></h1>
+        <p class="tagline">Fais éclater 3 bulles ou plus de la même couleur.</p>
+        <button id="play-btn" class="btn primary" type="button">Jouer</button>
+        <p class="menu-best">Record : <strong id="menu-best">0</strong></p>
+        <ul class="how">
+          <li>Glisse ton doigt pour viser, lâche pour tirer.</li>
+          <li>Ramène ton doigt en bas pour annuler le tir.</li>
+          <li>Touche la petite bulle pour l'échanger.</li>
+          <li>Après 5 tirs ratés, une rangée descend.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay hidden" aria-label="Pause">
+      <div class="card">
+        <h2>Pause</h2>
+        <button id="resume-btn" class="btn primary" type="button">Reprendre</button>
+        <button id="restart-btn" class="btn" type="button">Recommencer</button>
+        <button id="pause-menu-btn" class="btn ghost" type="button">Menu</button>
+      </div>
+    </section>
+
+    <section id="gameover" class="overlay hidden" aria-label="Partie terminée">
+      <div class="card">
+        <h2>Partie terminée</h2>
+        <p id="new-record" class="new-record hidden">Nouveau record !</p>
+        <p class="final-label">Score</p>
+        <p id="final-score" class="final-score">0</p>
+        <p class="menu-best">Record : <strong id="final-best">0</strong></p>
+        <button id="replay-btn" class="btn primary" type="button">Rejouer</button>
+        <button id="over-menu-btn" class="btn ghost" type="button">Menu</button>
+      </div>
+    </section>
+  </body>
+</html>
